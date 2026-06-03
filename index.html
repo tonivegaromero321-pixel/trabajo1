@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exposición Final - Inteligencia Intrapersonal UCH</title>
+    <style>
+        /* Estética Tecnológica Oscura con Acentos de Neón */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+       body {
+    background: url('foto_perfil.png.jpg') center center no-repeat !important;
+    background-size: 100% 100% !important;
+    background-attachment: fixed !important;
+}
+        
+        /* Canvas para el efecto de nieve interactivo */
+        #snowCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2; /* Por encima de la nieve de fondo */
+        }
+
+        /* Diapositivas Estilo Panel Cibernético */
+        .slide {
+            width: 90%;
+            height: 85%;
+            background: rgba(10, 20, 38, 0.85); /* Cristal traslúcido oscuro */
+            border: 2px solid #00529b;
+            border-radius: 16px;
+            box-shadow: 0 0 25px rgba(0, 82, 155, 0.4), inset 0 0 15px rgba(0, 163, 224, 0.1);
+            padding: 40px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            backdrop-filter: blur(8px);
+        }
+        .slide.active {
+            display: flex;
+            animation: cyberFade 0.6s ease-in-out;
+        }
+        @keyframes cyberFade {
+            from { opacity: 0; transform: scale(0.98); filter: brightness(1.5); }
+            to { opacity: 1; transform: scale(1); filter: brightness(1); }
+        }
+        
+        /* Encabezados Tecnológicos */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 163, 224, 0.4);
+            padding-bottom: 15px;
+        }
+        .header h2 {
+            font-size: 24px;
+            color: #00a3e0;
+            text-shadow: 0 0 10px rgba(0, 163, 224, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .uch-tag {
+            background-color: rgba(0, 82, 155, 0.3);
+            color: #00a3e0;
+            border: 1px solid #00529b;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px rgba(0, 163, 224, 0.3);
+        }
+
+        /* Contenido y Rejillas */
+        .content {
+            flex-grow: 1;
+            margin-top: 30px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            height: 100%;
+        }
+
+        /* Contenedores de Datos Metódicos */
+        .cyber-card {
+            background: rgba(5, 12, 26, 0.8);
+            border: 1px solid rgba(0, 82, 155, 0.5);
+            border-radius: 8px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .cyber-card:hover {
+            border-color: #00a3e0;
+            box-shadow: 0 0 15px rgba(0, 163, 224, 0.2);
+        }
+        .highlight {
+            color: #ff9900;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 153, 0, 0.4);
+        }
+        .badge-step {
+            display: inline-block;
+            background: #00529b;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 3px solid #ff9900;
+        }
+
+        /* Tablas Neón */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+        th {
+            background-color: rgba(0, 82, 155, 0.6);
+            color: #00a3e0;
+            padding: 12px;
+            text-align: left;
+            border: 1px solid rgba(0, 163, 224, 0.3);
+        }
+        td {
+            padding: 12px;
+            border: 1px solid rgba(0, 82, 155, 0.4);
+            background-color: rgba(5, 12, 26, 0.6);
+            color: #d1d9e3;
+        }
+
+        /* Portadas de Impacto */
+        .slide-cover {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid #00a3e0;
+            box-shadow: 0 0 35px rgba(0, 163, 224, 0.3);
+        }
+        .slide-cover h1 {
+            font-size: 42px;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2), 0 0 10px #00529b;
+            margin-bottom: 10px;
+        }
+        .slide-cover h3 {
+            font-size: 20px;
+            color: #00a3e0;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        .student-box {
+            background: rgba(5, 11, 22, 0.9);
+            border: 1px solid #00529b;
+            padding: 25px 50px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 82, 155, 0.3);
+            display: inline-block;
+        }
+
+        /* Footer y Controles */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0, 82, 155, 0.3);
+            padding-top: 15px;
+            font-size: 13px;
+            color: #708096;
+        }
+        .controls {
+            position: absolute;
+            bottom: 25px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .btn-nav {
+            background-color: transparent;
+            color: #00a3e0;
+            border: 1px solid #00529b;
+            padding: 10px 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+        .btn-nav:hover {
+            background-color: #00529b;
+            color: white;
+            box-shadow: 0 0 10px rgba(0, 163, 224, 0.6);
+        }
+        .instructions-tip {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #4a5568;
+            letter-spacing: 1px;
+        }
+        /* Forzar que los copos de nieve floten adelante */
+.snow, [id*="snow"], [class*="snow"] {
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+/* Evitar que la foto de fondo se ponga borrosa con la nieve */
+#dynamicBg {
+    filter: brightness(1.2) blur(0px) !important;
+    transform: translateZ(0); /* Forzar aceleración gráfica limpia */
+    backface-visibility: hidden;
+    will-change: transform;
+}
+</style>
+    </style>
+</head>
+<body>
+
+<!-- Capa de animación para la caída de nieve -->
+<canvas id="snowCanvas"></canvas>
+
+<div class="presentation-container">
+
+ <div class="slide slide-cover active" style="display: flex !important; justify-content: center !important; align-items: center !important; background: transparent !important; border: none !important; box-shadow: none !important; width: 100% !important; height: 100% !important; padding: 0 !important; position: relative !important;">
+        
+        <!-- El fondo sin capas oscuras y con un 20% más de brillo real -->
+<!-- Fondo con brillo pero optimizado para que la nieve pase adelante -->
+<div id="dynamicBg" class="cover-background" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: url('image_1230fa.jpg') center center no-repeat; background-size: 100% 100% !important; z-index: -20; filter: brightness(1.2) !important; pointer-events: none;"></div>
+        
+        <div style="background: rgba(5, 12, 26, 0.8) !important; border: 2px solid #00a3e0 !important; box-shadow: 0 0 30px rgba(0, 163, 224, 0.4) !important; border-radius: 12px !important; width: 85% !important; max-width: 780px !important; padding: 50px 40px !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 35px !important; z-index: 2;">
+            
+            <div style="width: 100%; text-align: center;">
+                <span style="font-size: 11px; letter-spacing: 2.5px; color: #00a3e0; font-weight: 600; text-transform: uppercase;">
+                    UNIVERSIDAD DE CIENCIAS Y HUMANIDADES
+                </span>
+            </div>
+            
+            <div style="width: 100%; text-align: center;">
+                <h1 style="font-size: 36px; font-weight: 700; color: #ffffff; letter-spacing: 1.5px; margin-bottom: 8px; font-family: 'Times New Roman', Times, serif;">
+                    TALLER DE INTELIGENCIA INTRAPERSONAL
+                </h1>
+                <p style="font-size: 15px; color: #00a3e0; letter-spacing: 1px; font-weight: 300;">
+                    Bitácora de Regulación y Autoconocimiento Estructural
+                </p>
+            </div>
+            
+            <div style="width: 100%; display: flex; justify-content: center;">
+                <div class="student-box" style="min-width: 320px; background: rgba(5, 12, 26, 0.6); border: 1px solid rgba(0, 163, 224, 0.3); padding: 15px 25px; border-radius: 6px;">
+                    <p style="font-size: 9px; color: #708096; letter-spacing: 1px; margin-bottom: 4px; text-transform: uppercase; text-align: center;">Expositor:</p>
+                    <p style="font-size: 22px; font-weight: bold; color: #ffffff; letter-spacing: 0.5px; text-align: center;">Tony Romero Vega</p>
+                    <p style="font-size: 11px; margin-top: 6px; color: #00a3e0; letter-spacing: 0.5px; text-align: center;">Estudios Generales • Evaluación Final 2026</p>
+                </div>
+            </div>
+            
+            <div style="width: 100%; display: flex; justify-content: space-between; font-size: 10px; color: rgba(224, 230, 237, 0.4); letter-spacing: 1px; margin-top: 5px;">
+                <span>apoyo por apoyo </span>
+                <span>#PensamosDiferente</span>
+            </div>
+
+        </div>
+        
+    </div>
+
+    <!-- DIAPOSITIVA 2: PARTE 1 - ESTÍMULO EMOCIONAL -->
+    <div class="slide">
+        <div class="header">
+            <h2>Parte 1: Estímulo e Identidad</h2>
+            <span class="uch-tag">Semana 12: Regulación</span>
+        </div>
+        <div class="content">
+            <div class="grid-2">
+                <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; border-color: #ff9900;">
+                    <div style="border: 1px dashed #ff9900; padding: 25px; text-align: center; background: rgba(255, 153, 0, 0.05); border-radius: 4px; width: 85%;">
+                        <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin-bottom: 10px;">lo primero</p>
+                        <p style="font-size: 15px; color: #a0aec0; font-style: italic;">"Meme Universitario: El balance crítico entre mantener un rendimiento óptimo de fin de ciclo y la respuesta real de fatiga corporal acumulada desde la Semana 3."</p>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge-step">comenzemos</span>
+                    <p style="margin-bottom: 15px;">Doy inicio a mi defensa con este estímulo porque representa fielmente el núcleo del taller: mapear los momentos en que la exigencia externa colisiona con nuestros <span class="highlight">estados intrapersonales</span>.</p>
+                    <p>Sirve como base para comprender que la regulación emocional no busca suprimir la tensión, sino procesar los mensajes reales que el cuerpo manifiesta bajo escenarios de alta presión adaptativa.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Fase 1: Conexión Inicial Dinámica</span>
+            <span>02 / 07</span>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 3: PARTE 2 - DESARROLLO DEL YO -->
+    <div class="slide">
+        <div class="header">
+            <h2>Parte 2: Diagnóstico y Zona de Confort</h2>
+            <span class="uch-tag">Autoliderazgo y Evolución</span>
+        </div>
+        <div class="content">
+            <div class="grid-2">
+                <div class="cyber-card">
+                    <span class="badge-step">El YO Redefinido</span>
+                    <p style="margin-bottom: 15px; font-size: 17px;">A lo largo del taller en la UCH, mi autoconcepto <span class="highlight">se ha movilizado fuera de su zona de confort</span>[cite: 3, 6]. Descubrí que la estabilidad no es un estado estático, sino un proceso iterativo de reconocimiento interno.</p>
+                    <p style="font-size: 17px;">Aprendí a desarmar la máscara de la autosuficiencia para evaluar mis límites con honestidad metodológica.</p>
+                </div>
+                <div class="cyber-card">
+                    <span class="badge-step" style="border-left-color: #00a3e0;">Áreas de la Ventana de Johari</span>
+                    <p style="font-size: 16px; margin-bottom: 12px;">El feedback estructurado del aula (dinámica del <strong>Momento Colectivo</strong>) permitió calibrar mis cuadrantes:</p>
+                    <ul style="font-size: 15px; color: #a0aec0; list-style-type: square; padding-left: 15px;">
+                        <li style="margin-bottom: 8px;"><strong style="color: #fff;">Área Ciega:</strong> Reconocimiento por parte de compañeros de rasgos de resiliencia y proactividad que yo minimizaba en mi análisis diario.</li>
+                        <li><strong style="color: #fff;">Área Oculta:</strong> La contención interna de la ansiedad frente a la sobrecarga, gestionada para proyectar un control exterior sólido.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Análisis Individual Basado en los Avances de Aula[cite: 4]</span>
+            <span>03 / 07</span>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 4: PARTE 3.1 - TERMÓMETRO EMOCIONAL -->
+    <div class="slide">
+        <div class="header">
+            <h2>Parte 3: Somatización y Registro Corporal</h2>
+            <span class="uch-tag">Semanas 3 y 5: Respuestas Clínicas</span>
+        </div>
+        <div class="content">
+            <span class="badge-step">Matriz de Conciencia Psicosomática (Malestar Analizado)</span>
+            <table>
+                <thead>
+                    <tr>
+                        <th>SITUACIÓN DESENCADENANTE</th>
+                        <th>PROCESAMIENTO COGNITIVO</th>
+                        <th>ESTADO EMOCIONAL</th>
+                        <th>RESPUESTA NEUROFISIOLÓGICA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cierre simultáneo de proyectos complejos y evaluaciones parciales de alta exigencia.</td>
+                        <td>"Debo mantener el estándar sin fallar; si el tiempo se agota comprometo el rendimiento".</td>
+                        <td><span class="highlight">Ansiedad Aguda</span> y tensión por acumulación de compromisos.</td>
+                        <td>Cefaleas tensionales intensas, rigidez focalizada en la zona cervical y alteración del sueño[cite: 3].</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2" style="margin-top: 20px; height: auto;">
+                <div class="cyber-card" style="padding: 15px;">
+                    <strong style="color: #00a3e0;">Jerarquía de Expresión (Taller):</strong><br>
+                    1. Alegría (Fluida) ➔ 2. Ternura ➔ 3. Rabia ➔ 4. Miedo ➔ 5. Tristeza (Compleja de externalizar por barreras sociales de vulnerabilidad)[cite: 3].
+                </div>
+                <div class="cyber-card" style="padding: 15px;">
+                    <strong style="color: #ff9900;">Peligros de la Represión:</strong><br>
+                    El uso del enojo como escudo y la negación sistémica ("estoy bien") derivan en somatización gástrica y fatiga muscular crónica[cite: 4].
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Marco de Referencia: Evaluación del Acontecimiento y Valoración (Bisquerra, 2016)[cite: 3]</span>
+            <span>04 / 07</span>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 5: PARTE 3.2 - MEDIOS EXPRESIVOS Y MANTRAS -->
+    <div class="slide">
+        <div class="header">
+            <h2>Canales Expresivos y Regulación</h2>
+            <span class="uch-tag">Semanas 6 y 7: Catarsis y Escritura</span>
+        </div>
+        <div class="content">
+            <div class="grid-2">
+                <div class="cyber-card">
+                    <span class="badge-step">Catarsis: Dinámica "Lo que soy"</span>
+                    <p style="font-size: 16px; margin-bottom: 12px; color: #a0aec0;">Durante el ejercicio de fragmentación, volcamos de forma anónima las cargas de sobrepensamiento y autoexigencia extrema que restan alegría al entorno, <span class="highlight">destruyendo el soporte físico</span> en proporción al impacto interno de la emoción[cite: 4, 6].</p>
+                    <p style="font-size: 16px; color: #a0aec0;"><strong>Carta de Acompañamiento:</strong> Técnica de escritura enfocada en brindarse autocompasión y disculpa en entornos privados[cite: 5].</p>
+                </div>
+                <div class="cyber-card" style="border-color: #00a3e0; background: rgba(0, 163, 224, 0.03);">
+                    <span class="badge-step" style="background: #00a3e0;">Mantra de Contención Cognitiva</span>
+                    <p style="font-style: italic; font-size: 19px; text-align: center; margin: 25px 0; color: #ffffff; font-weight: bold; line-height: 1.5; text-shadow: 0 0 10px rgba(0,163,224,0.4);">
+                        "Estoy construyéndome, volviendo a empezar. Dispongo de la paciencia para procesar mi camino y la claridad para resolver lo que de mí dependa."[cite: 4]
+                    </p>
+                    <p style="font-size: 14px; color: #708096; text-align: center;">Declaración de intención sustentable para neutralizar distorsiones de control[cite: 4, 7].</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Uso de Herramientas Narrativas y Expresión de Rol[cite: 4, 5]</span>
+            <span>05 / 07</span>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 6: PARTE 3.3 - ARTETERAPIA Y INTEGRACIÓN -->
+    <div class="slide">
+        <div class="header">
+            <h2>Arteterapia y Cierre Psicoeducativo</h2>
+            <span class="uch-tag">Semanas 10 y 12: Integración Gráfica</span>
+        </div>
+        <div class="content">
+            <div class="grid-2">
+                <div class="cyber-card">
+                    <span class="badge-step">Evidencias Gráfico-Plásticas[cite: 6]</span>
+                    <ul style="font-size: 15px; color: #a0aec0; list-style-type: square; padding-left: 15px;">
+                        <li style="margin-bottom: 8px;"><strong style="color: #fff;">Entendiendo mi Tristeza:</strong> Visualización conceptual de la emoción para inventariar de manera objetiva los recursos de soporte reales con los que cuento[cite: 7].</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #fff;">El Poder de los Garabatos:</strong> Proyección libre subconsciente transformada en imagen con significado directo de autoaceptación y diálogo interno[cite: 7].</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #fff;">Mi Persona Favorita:</strong> Diseño basado en el imaginario afectivo, fijando conceptos pilares de resguardo y anclaje emocional[cite: 7].</li>
+                    </ul>
+                </div>
+                <div class="cyber-card" style="border-color: #ff9900; background: rgba(255,153,0,0.02);">
+                    <span class="badge-step" style="background: #ff9900;">El Sol del Agradecimiento</span>
+                    <p style="font-size: 16px; margin-bottom: 10px; color: #a0aec0;">Como ejercicio integrador final de regulación, estructuramos los rayos de un sol con los <span class="highlight">motivos explícitos de gratitud activa</span> que anclan nuestro bienestar diario.</p>
+                    <p style="font-size: 16px; color: #a0aec0;">Esto cierra el circuito intrapersonal: transmutar el malestar analizado en un reconocimiento pleno de las redes, metas y realidades positivas que guían nuestra vida en la UCH.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Técnicas de Procesamiento y Atención Plena Combinadas (Semana 10)[cite: 7]</span>
+            <span>06 / 07</span>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 7: CIERRE -->
+    <div class="slide slide-cover">
+        <h1 style="color: #00a3e0; text-shadow: 0 0 15px rgba(0,163,224,0.6);">SISTEMA DEPURADO CON ÉXITO</h1>
+        <p style="font-size: 20px; margin-top: 15px; color: #ffffff; font-weight: 300; letter-spacing: 1px;">"Aceptar el invierno de nuestros corazones permite preparar su primavera"[cite: 3]</p>
+        <p style="font-size: 15px; color: #ff9900; margin-top: 8px; font-weight: bold; letter-spacing: 2px;">#PENSAMOSDIFERENTE</p>
+        
+        <div style="margin-top: 45px; font-size: 13px; color: #708096; border-top: 1px solid rgba(0,82,155,0.3); padding-top: 20px; display: inline-block; width: 60%;">
+            <p style="color: #fff; font-weight: bold;">Tony Romero Vega</p>
+            <p style="margin-top: 4px;">Sustentación Final Obligatoria • UCH 2026</p>
+        </div>
+        <div class="footer" style="width: 100%; position: absolute; bottom: 15px; padding: 0 40px; border: none;">
+            <span>Taller de Inteligencia Intrapersonal[cite: 3]</span>
+            <span>Fin de la Presentación</span>
+        </div>
+    </div>
+
+    <!-- CONTROLES NAVEGACIÓN -->
+    <div class="controls">
+        <button class="btn-nav" id="btnPrev">◀ PREV</button>
+        <button class="btn-nav" id="btnNext">NEXT ▶</button>
+    </div>
+
+    <div class="instructions-tip">
+        Control manual activo: Use las <strong>Flechas del Teclado (← / →)</strong> para iterar los paneles.
+    </div>
+
+</div>
+
+<script>
+    // --- LÓGICA DE DIAPOSITIVAS ---
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    const btnNext = document.getElementById('btnNext');
+    const btnPrev = document.getElementById('btnPrev');
+
+    function showSlide(index) {
+        // Ocultamos SOLAMENTE las diapositivas, sin tocar la nieve
+        slides.forEach(slide => {
+            slide.style.setProperty('display', 'none', 'important');
+            slide.classList.remove('active');
+        });
+        
+        currentSlide = (index + slides.length) % slides.length;
+        
+        slides[currentSlide].classList.add('active');
+        slides[currentSlide].style.setProperty('display', 'flex', 'important');
+
+        // Control del fondo de la aurora para la portada
+        if (currentSlide === 0) {
+            dynamicBg.style.setProperty('display', 'block', 'important');
+            dynamicBg.style.backgroundImage = "url('image_1230fa.jpg')";
+        } else {
+            dynamicBg.style.setProperty('display', 'none', 'important');
+        }
+    }
+
+    btnNext.addEventListener('click', () => showSlide(currentSlide + 1));
+    btnPrev.addEventListener('click', () => showSlide(currentSlide - 1));
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            showSlide(currentSlide + 1);
+            e.preventDefault();
+        } else if (e.key === 'ArrowLeft') {
+            showSlide(currentSlide - 1);
+        }
+    });
+
+    // --- MOTOR DE PARTÍCULAS: LLUVIA DE NIEVE REALISTA ---
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let animationId;
+    let snowflakes = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        createSnowflakes();
+    }
+
+    function createSnowflakes() {
+        snowflakes = [];
+        // Cantidad de copos cayendo simultáneamente
+        const count = Math.floor((canvas.width * canvas.height) / 6000);
+        for (let i = 0; i < count; i++) {
+            snowflakes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 3 + 0.5, // Copos de varios tamaños como en la acuarela
+                density: Math.random() * 1,
+                opacity: Math.random() * 0.6 + 0.2
+            });
+        }
+    }
+
+    function drawSnowflakes() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        for (let i = 0; i < snowflakes.length; i++) {
+            let f = snowflakes[i];
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2, true);
+            ctx.fill();
+        }
+        moveSnowflakes();
+    }
+
+    // Variación del ángulo para simular viento suave de lado a side
+    let angle = 0;
+    function moveSnowflakes() {
+        angle += 0.005;
+        for (let i = 0; i < snowflakes.length; i++) {
+            let f = snowflakes[i];
+            
+            // Caída vertical + oscilación horizontal sutil
+            f.y += Math.cos(angle + f.density) + 1 + f.radius / 2;
+            f.x += Math.sin(angle) * 0.5;
+
+            // Si el copo llega al fondo, reaparece arriba de forma fluida
+            if (f.y > canvas.height) {
+                snowflakes[i] = {
+                    x: Math.random() * canvas.width,
+                    y: -10,
+                    radius: f.radius,
+                    density: f.density,
+                    opacity: f.opacity
+                };
+            }
+            
+            // Si sale por los costados, lo reubicamos horizontalmente
+            if (f.x > canvas.width) {
+                f.x = 0;
+            } else if (f.x < 0) {
+                f.x = canvas.width;
+            }
+        }
+    }
+
+    function update() {
+        drawSnowflakes();
+        animationId = requestAnimationFrame(update);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    
+    // Inicialización del entorno
+    resizeCanvas();
+    update();
+</script>
+
+</body>
+</html>
